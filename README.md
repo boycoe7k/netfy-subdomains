@@ -64,7 +64,7 @@ Also known as: Night Angel Tech
 
 Clone the repository:
 
-git clone https://github.com/YOUR_USERNAME/netfy-subdomains.git
+git clone https://github.com/boycoe7k/netfy-subdomains.git
 cd netfy-subdomains
 
 Install dependencies:
