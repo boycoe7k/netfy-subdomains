@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, CircleHelp, Code2, Globe2, Layers3, LockKeyhole, Menu, Network, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, CircleHelp, Code2, Globe2, Layers3, LockKeyhole, Menu, Moon, Network, ShieldCheck, Sparkles, Sun, Zap } from "lucide-react";
 import Globe from "./Globe.jsx";
 
 const DOMAIN = "netfy.co.zw";
@@ -11,7 +11,14 @@ export default function App() {
   const [status,setStatus] = useState("idle");
   const [message,setMessage] = useState("");
   const [mobileOpen,setMobileOpen] = useState(false);
+  const [theme,setTheme] = useState(() => localStorage.getItem("netfy-theme") || "dark");
   const fqdn = label ? cleanLabel(label)+"."+DOMAIN : "yourname."+DOMAIN;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("netfy-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#e8f5ef" : "#07130f");
+  }, [theme]);
 
   async function checkDomain(event) {
     event.preventDefault();
@@ -36,7 +43,7 @@ export default function App() {
       <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
         <a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a>
       </nav>
-      <div className="nav-actions"><a className="nav-login" href="#dashboard">Dashboard <ArrowUpRight size={14}/></a><button className="mobile-menu" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle navigation"><Menu/></button></div>
+      <div className="nav-actions"><a className="nav-login" href="#dashboard">Dashboard <ArrowUpRight size={14}/></a><button className="theme-toggle" onClick={()=>setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? <Sun size={16}/> : <Moon size={16}/>}</button><button className="mobile-menu" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle navigation"><Menu/></button></div>
     </header>
     <main>
       <section className="hero wrap">

@@ -13,13 +13,26 @@
   --bright: #a8ffda;
 }
 
+:root[data-theme="light"] {
+  color: #12382b;
+  background: #e8f5ef;
+  --bg: #e8f5ef;
+  --panel: rgba(255, 255, 255, .62);
+  --line: rgba(21, 107, 76, .18);
+  --muted: #527468;
+  --soft: #285b49;
+  --green: #079766;
+  --bright: #056b4b;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: var(--bg); }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 button { cursor: pointer; }
-.site-shell { min-height: 100vh; overflow: hidden; position: relative; background: radial-gradient(circle at 76% 16%, rgba(26, 117, 80, .19), transparent 29rem), linear-gradient(135deg, #06110e 0%, #071914 54%, #06100d 100%); }
+.site-shell { min-height: 100vh; overflow: hidden; position: relative; background: radial-gradient(circle at 76% 16%, rgba(26, 117, 80, .19), transparent 29rem), linear-gradient(135deg, #06110e 0%, #071914 54%, #06100d 100%); transition: background .35s ease, color .35s ease; }
+:root[data-theme="light"] .site-shell { background: radial-gradient(circle at 76% 16%, rgba(63, 211, 158, .22), transparent 29rem), linear-gradient(135deg, #e8f5ef 0%, #d8eee4 54%, #f4faf7 100%); }
 .site-shell::before { content: ""; pointer-events: none; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(171,255,218,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(171,255,218,.045) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to bottom, #000, transparent 72%); }
 .wrap { width: min(1160px, calc(100% - 64px)); margin: 0 auto; position: relative; z-index: 1; }
 .ambient { position: absolute; width: 340px; height: 340px; border-radius: 50%; filter: blur(100px); pointer-events: none; opacity: .17; }
@@ -31,13 +44,17 @@ button { cursor: pointer; }
 .brand-dot, h1 span, h2 span { color: var(--green); }
 .nav-links { display: flex; gap: 34px; color: var(--muted); font-size: 13px; }
 .nav-links a:hover, .nav-login:hover, .footer a:hover { color: var(--bright); }
-.nav-actions { display: flex; align-items: center; gap: 18px; }
+.nav-actions { display: flex; align-items: center; gap: 14px; }
 .nav-login { display: inline-flex; align-items: center; gap: 6px; color: var(--soft); font-size: 13px; }
+.theme-toggle { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(184,255,231,.27); border-radius: 10px; color: var(--bright); background: rgba(189,255,230,.09); box-shadow: inset 0 1px rgba(255,255,255,.12); backdrop-filter: blur(12px); transition: color .2s, background .2s, transform .2s; }
+.theme-toggle:hover { color: #052117; background: var(--green); transform: translateY(-1px); }
 .mobile-menu { display: none; border: 0; color: var(--soft); background: transparent; }
 .hero { min-height: 650px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; padding: 72px 44px 58px; margin-top: 28px; overflow: hidden; border: 1px solid rgba(191,255,231,.3); border-radius: 28px; background: linear-gradient(110deg, rgba(5, 26, 20, .86), rgba(9, 38, 29, .5)), url('./assets/server-room-bg.png') center / cover; box-shadow: inset 0 1px rgba(255,255,255,.24), inset 0 -1px rgba(50,226,163,.16), 0 30px 90px rgba(0,0,0,.34), 0 0 70px rgba(51,224,160,.09); isolation: isolate; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, rgba(2, 12, 9, .97) 0%, rgba(4, 23, 17, .83) 35%, rgba(4, 25, 20, .3) 72%, rgba(2, 12, 9, .7) 100%); pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .25; background-image: linear-gradient(rgba(184,255,229,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(184,255,229,.08) 1px, transparent 1px); background-size: 52px 52px; mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); pointer-events: none; }
 .hero-copy, .hero-visual { position: relative; z-index: 1; }
+:root[data-theme="light"] .hero { background: linear-gradient(110deg, rgba(239,255,248,.88), rgba(205,241,225,.45)), url('./assets/server-room-bg.png') center / cover; box-shadow: inset 0 1px rgba(255,255,255,.72), inset 0 -1px rgba(11,145,96,.18), 0 30px 90px rgba(31,95,70,.17), 0 0 70px rgba(51,224,160,.15); }
+:root[data-theme="light"] .hero::before { background: linear-gradient(105deg, rgba(231,250,241,.94) 0%, rgba(216,244,229,.82) 35%, rgba(222,248,235,.42) 72%, rgba(235,252,244,.72) 100%); }
 .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .19em; }
 .live-dot, .visual-caption span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
 h1 { max-width: 630px; margin: 22px 0 19px; font-size: clamp(48px, 6.6vw, 84px); line-height: .98; letter-spacing: -.075em; font-weight: 700; }
