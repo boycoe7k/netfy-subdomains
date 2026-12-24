@@ -12,6 +12,7 @@ export default function App() {
   const [message,setMessage] = useState("");
   const [mobileOpen,setMobileOpen] = useState(false);
   const [theme,setTheme] = useState(() => localStorage.getItem("netfy-theme") || "dark");
+  const [isTransitioning,setIsTransitioning] = useState(false);
   const fqdn = label ? cleanLabel(label)+"."+DOMAIN : "yourname."+DOMAIN;
 
   useEffect(() => {
@@ -19,6 +20,15 @@ export default function App() {
     localStorage.setItem("netfy-theme", theme);
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#e8f5ef" : "#07130f");
   }, [theme]);
+
+  function navigateTo(target) {
+    setMobileOpen(false);
+    setIsTransitioning(true);
+    window.setTimeout(() => {
+      document.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => setIsTransitioning(false), 420);
+    }, 90);
+  }
 
   async function checkDomain(event) {
     event.preventDefault();
@@ -41,11 +51,12 @@ export default function App() {
     <header className="topbar wrap">
       <a className="brand" href="#"><span className="brand-mark"><Globe2 size={21}/></span><span>netfy<span className="brand-dot">.</span></span></a>
       <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
-        <a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a>
+        <a href="#how" onClick={e=>{e.preventDefault();navigateTo("#how");}}>How it works</a><a href="#features" onClick={e=>{e.preventDefault();navigateTo("#features");}}>Features</a><a href="#faq" onClick={e=>{e.preventDefault();navigateTo("#faq");}}>FAQ</a>
       </nav>
       <div className="nav-actions"><a className="nav-login" href="#dashboard">Dashboard <ArrowUpRight size={14}/></a><button className="theme-toggle" onClick={()=>setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? <Sun size={16}/> : <Moon size={16}/>}</button><button className="mobile-menu" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle navigation"><Menu/></button></div>
     </header>
-    <main>
+    {isTransitioning && <motion.div className="transition-veil" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} />}
+    <motion.main initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.7,ease:[.22,1,.36,1]}}>
       <section className="hero wrap">
         <div className="hero-copy">
           <motion.div className="eyebrow" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.6}}><span className="live-dot"/> YOUR SPACE ON THE INTERNET</motion.div>
@@ -71,7 +82,7 @@ export default function App() {
       </section>
       <section className="how-section" id="how"><div className="wrap how-inner"><div><div className="eyebrow">SIMPLE BY DESIGN</div><h2>From idea to URL<br/><span>in a few steps.</span></h2><p className="section-description">A straightforward path to getting your project online with a memorable Netfy address.</p></div><div className="steps">{[["01","Choose your name","Find a subdomain that fits your project."],["02","Verify and request","Sign in and confirm ownership before provisioning."],["03","Connect your project","Point your subdomain to a supported destination."]].map(s=><div className="step" key={s[0]}><b>{s[0]}</b><div><h3>{s[1]}</h3><p>{s[2]}</p></div></div>)}</div></div></section>
       <section className="cta-section wrap" id="dashboard"><div className="cta-card"><div className="cta-glow"/><div className="eyebrow"><Sparkles size={14}/> YOUR NEXT PROJECT STARTS HERE</div><h2>Give your idea<br/><span>a place to live.</span></h2><p>One good name can be the beginning of something big.</p><a href="#" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}} className="cta-button">Find your subdomain <ArrowRight size={17}/></a></div></section>
-    </main>
+    </motion.main>
     <footer className="footer wrap"><a className="brand" href="#"><span className="brand-mark"><Globe2 size={18}/></span><span>netfy<span className="brand-dot">.</span></span></a><span>© {new Date().getFullYear()} Netfy. A product of Moonix Tech.</span><a href="https://netfy.co.zw">Main Netfy site <ArrowUpRight size={13}/></a></footer>
   </div>;
 }

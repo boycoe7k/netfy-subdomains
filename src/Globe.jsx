@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, Line, OrbitControls, Sphere, Stars, Torus } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -166,6 +166,51 @@ function HoloPanel({ position, rotation, scale = 1, delay = 0 }) {
   );
 }
 
+function InteractiveParticleField() {
+  const group = useRef();
+  const points = useRef();
+  const { pointer } = useThree();
+  const particleData = useMemo(() => {
+    const positions = new Float32Array(180 * 3);
+    const phases = new Float32Array(180);
+    for (let i = 0; i < 180; i += 1) {
+      const radius = 2.2 + Math.random() * 1.65;
+      const angle = Math.random() * TAU;
+      positions[i * 3] = Math.cos(angle) * radius;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 3.3;
+      positions[i * 3 + 2] = Math.sin(angle) * radius - 0.5;
+      phases[i] = Math.random() * TAU;
+    }
+    return { positions, phases };
+  }, []);
+
+  useFrame((state, delta) => {
+    if (!group.current || !points.current) return;
+    const time = state.clock.elapsedTime;
+    group.current.rotation.y += delta * 0.018;
+    group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, pointer.y * 0.08, 0.035);
+    group.current.position.x = THREE.MathUtils.lerp(group.current.position.x, pointer.x * 0.18, 0.035);
+    group.current.position.y = THREE.MathUtils.lerp(group.current.position.y, pointer.y * 0.12, 0.035);
+    const array = points.current.geometry.attributes.position.array;
+    for (let i = 0; i < particleData.phases.length; i += 1) {
+      array[i * 3 + 1] += Math.sin(time * 0.45 + particleData.phases[i]) * 0.0007;
+      if (array[i * 3 + 1] > 1.7) array[i * 3 + 1] = -1.7;
+    }
+    points.current.geometry.attributes.position.needsUpdate = true;
+  });
+
+  return (
+    <group ref={group}>
+      <points ref={points}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" count={particleData.positions.length / 3} array={particleData.positions} itemSize={3} />
+        </bufferGeometry>
+        <pointsMaterial color="#8affce" size={0.025} sizeAttenuation transparent opacity={0.72} depthWrite={false} />
+      </points>
+    </group>
+  );
+}
+
 function Scene() {
   return (
     <>
@@ -173,6 +218,7 @@ function Scene() {
       <pointLight position={[3, 3, 3]} intensity={28} color="#4cffb4" />
       <pointLight position={[-3, -2, 2]} intensity={12} color="#167a58" />
       <Stars radius={70} depth={35} count={900} factor={2.2} saturation={0} fade speed={0.45} />
+      <InteractiveParticleField />
       <NetworkLines />
       <OrbitingNodes />
       <DataPackets />
