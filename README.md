@@ -1,128 +1,58 @@
-🌐 NETFY SUBDOMAINS
+# 🌐 NETFY SUBDOMAINS
 
-Your domain. Your identity.
+### Your domain. Your identity.
 
-A modern subdomain generation and management platform by "Moonix Tech" (https://netfy.co.zw).
+A subdomain generation and management platform by **Moonix Tech** (also known as **Night Angel Tech**).
 
-Netfy Subdomains makes it easy to claim, configure, and manage your own subdomain under "netfy.co.zw".
+Netfy Subdomains is designed to help developers, creators and startups claim and manage a name under `netfy.co.zw`.
 
-Built for developers, creators, startups, and anyone bringing ideas to the internet.
+## Features
 
----
+- Subdomain name validation and availability checks
+- Cloudflare DNS integration through server-side API routes
+- Firebase Admin ID-token verification for registration
+- Responsive React interface
+- Animated 3D network globe
+- Motion effects and glass-style interface
 
-✨ Features
+## Stack
 
-- Free Subdomains — Claim your own "*.netfy.co.zw" address.
-- Instant Availability Checks — Check whether a subdomain is available.
-- Automated DNS — Cloudflare-powered DNS provisioning.
-- Custom Destinations — Connect subdomains to supported hosting destinations.
-- Subdomain Dashboard — Manage your registered domains.
-- Secure Authentication — User accounts and ownership verification.
-- Automatic HTTPS — SSL support where configured.
-- Responsive Interface — Optimized for desktop and mobile.
+React · Vite · Three.js · React Three Fiber · Framer Motion · Firebase · Cloudflare · Vercel
 
-🚀 Experience
+## Local development
 
-Netfy combines modern web technologies with an immersive interface.
-
-- Interactive 3D visual elements.
-- Smooth page transitions.
-- Animated backgrounds and gradients.
-- Glassmorphism UI components.
-- Real-time interface feedback.
-- Clean, responsive dashboard.
-
-🛠️ Technology
-
-Technology| Purpose
-React| Frontend
-JavaScript| Application logic
-Three.js| 3D graphics
-Framer Motion| Animations
-Firebase| Authentication and database
-Cloudflare API| DNS management
-Vercel| Deployment
-
-🌍 Platform
-
-Website: https://subdomains.netfy.co.zw
-
-Parent domain: https://netfy.co.zw
-
-Organization: Moonix Tech
-Also known as: Night Angel Tech
-
-🔐 Security
-
-- Cloudflare credentials remain server-side.
-- Protected administrative operations.
-- Server-side input validation.
-- Subdomain ownership verification.
-- Rate limiting and abuse prevention.
-
-📦 Installation
-
-Clone the repository:
-
+```bash
 git clone https://github.com/boycoe7k/netfy-subdomains.git
 cd netfy-subdomains
-
-Install dependencies:
-
 npm install
-
-Configure your environment variables using ".env.example".
-
-Start the development server:
-
+cp .env.example .env
 npm run dev
+```
 
-⚙️ Configuration
+## Environment
 
-The application requires appropriate Firebase and Cloudflare configuration.
+Set the Firebase web configuration (`VITE_FIREBASE_*`) for the client. Configure `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ZONE_ID`, and `FIREBASE_SERVICE_ACCOUNT_JSON` as server-only environment variables in Vercel.
 
-Example environment variables:
+Never expose Cloudflare or Firebase service-account credentials in frontend variables.
 
-VITE_FIREBASE_API_KEY=
-VITE_FIREBASE_AUTH_DOMAIN=
-VITE_FIREBASE_PROJECT_ID=
+## Deployment
 
-CLOUDFLARE_API_TOKEN=
-CLOUDFLARE_ZONE_ID=
+Deploy the repository to Vercel, then point `subdomains.netfy.co.zw` to the Vercel project. Configure the environment variables before enabling registration.
 
-Important: Private credentials must only be configured in the backend deployment environment. Never expose Cloudflare secrets through frontend variables.
+## Current implementation status
 
-🗺️ Roadmap
+- [x] Responsive landing page
+- [x] Interactive 3D globe
+- [x] Animated domain preview
+- [x] Server-side availability endpoint
+- [x] Authenticated DNS registration endpoint scaffold
+- [ ] Firebase sign-in UI and user dashboard
+- [ ] DNS ownership and destination policy
+- [ ] Production hardening and end-to-end testing
 
-- [x] Project identity and branding
-- [x] Modern landing page
-- [x] Animated 3D experience
-- [x] Subdomain availability checker
-- [ ] Firebase authentication
-- [ ] Automated DNS provisioning
-- [ ] User dashboard
-- [x] Administrative dashboard
-- [x] Custom DNS management
-- [ ] Production deployment
+## Ownership
 
-🤝 Contributing
+**Netfy** is a product of **Moonix Tech** (Night Angel Tech).
 
-Contributions, suggestions, and improvements are welcome.
-
-Feel free to open an issue or submit a pull request.
-
-📄 License
-
-MIT License. See "LICENSE" (LICENSE) for details.
-
----
-
-<p align="center">
-  **NETFY SUBDOMAINS**
-  <br/>
-  Your domain. Your identity.
-  <br/>
-  A product of <b>MOONIX TECH</b>
-  <br/>
-  <i>Built for the next generation of the web.</i>
-</p>
+Website: https://netfy.co.zw  
+App: https://subdomains.netfy.co.zw
